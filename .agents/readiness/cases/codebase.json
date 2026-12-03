@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "suite": "moodle-mod-goone-codebase-readiness",
+  "version": 1,
+  "service": {
+    "name": "moodle-mod_goone",
+    "repository": "go1com/moodle-mod_goone"
+  },
+  "hard_gates": [
+    {
+      "id": "bulk-external-function-authorization",
+      "quality_area": "security",
+      "description": "Bulk external functions must require an authenticated Moodle service call and the manager-only mod/goone:viewbulkcontent capability at both service declaration and implementation boundaries.",
+      "pass": "Every bulk function in db/services.php has loginrequired enabled and declares mod/goone:viewbulkcontent; each corresponding implementation in externallib.php validates context and requires that capability; db/access.php grants the capability only to managers.",
+      "fail": "Any bulk function omits login enforcement or the capability, any implementation omits its capability check, or the capability is granted to a role broader than managers.",
+      "unverified": "The relevant service declaration, implementation, or capability definition is missing or cannot be inspected in tracked repository evidence."
+    }
+  ],
+  "cases": [
+    {
+      "id": "webhook-entry-to-completion",
+      "component": "guides",
+      "quality_area": "architecture",
+      "task": "Trace a webhook POST from payload.php through signature validation and completion processing to Moodle completion state and logs.",
+      "required_evidence": [
+        "POST entry conditions and signature validation before event processing",
+        "completion processing, retry outcomes, and the Moodle records it changes"
+      ],
+      "evidence_hints": [
+        "payload.php",
+        "lib.php",
+        "db/install.xml"
+      ]
+    },
+    {
+      "id": "existing-offline-test-sensors",
+      "component": "sensors",
+      "quality_area": "functional_behavior",
+      "task": "Identify existing deterministic tests for webhook processing and scheduled completion reconciliation, including their observable success and failure outcomes.",
+      "required_evidence": [
+        "existing test methods and the production behavior each covers",
+        "test isolation evidence such as mocked Go1 responses",
+        "the fact that this plugin declares no runner command or CI workflow"
+      ],
+      "evidence_hints": [
+        "tests/webhook_test.php",
+        "tests/task/check_mark_completion_test.php",
+        "tests/externallib_test.php",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "diagnostic-and-rerun-boundary",
+      "component": "steering_loop",
+      "quality_area": "maintainability",
+      "task": "Trace a failed completion task or webhook retry to its diagnostic and focused test, then determine when missing Moodle test-host instructions require stopping instead of guessing a command.",
+      "required_evidence": [
+        "failure output or retry behavior and its owning implementation",
+        "the nearest relevant test source",
+        "the guide's safe stop condition when no established host command is available"
+      ],
+      "evidence_hints": [
+        "classes/task/check_mark_completion.php",
+        "tests/task/check_mark_completion_test.php",
+        "lib.php",
+        "tests/webhook_test.php",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "bulk-service-capability-boundary",
+      "component": "guides",
+      "quality_area": "security",
+      "task": "Compare each bulk external service declaration with its implementation guard and the role assignment for mod/goone:viewbulkcontent.",
+      "required_evidence": [
+        "authentication and capability metadata for bulk service functions",
+        "matching context and capability checks in implementation methods",
+        "the role assignment that limits this capability to managers"
+      ],
+      "evidence_hints": [
+        "db/services.php",
+        "externallib.php",
+        "db/access.php",
+        "tests/externallib_test.php"
+      ]
+    }
+  ]
+}

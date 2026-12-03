@@ -1,0 +1,47 @@
+schema_version: 1
+cases:
+  documentation:
+    documents:
+      - path: AGENTS.md
+        required_checks:
+          - id: purpose-and-paths
+            claim: The guide identifies the plugin's entry points, completion implementation, and relevant test paths using repository evidence.
+            component: guides
+            quality_area: architecture
+          - id: test-sources-and-prerequisites
+            claim: The guide describes the existing Moodle test types and prerequisites without claiming an undeclared runner command or CI workflow.
+            component: sensors
+            quality_area: functional_behavior
+          - id: safe-failure-recovery
+            claim: The guide maps failed checks to focused sources and tests and gives a stop condition when the Moodle host or its established command is unavailable.
+            component: steering_loop
+            quality_area: maintainability
+        sampling_requirements:
+          - id: implementation-test-links
+            claim: Trace the guide's implementation and test references to distinct tracked plugin paths.
+            minimum: 2
+      - path: REVIEW.md
+        required_checks:
+          - id: review-rules-and-evidence
+            claim: The blocking rule names the bulk capability boundary, its impact, required correction, and owning source paths.
+            component: guides
+            quality_area: security
+          - id: review-guidance-routing
+            claim: The index routes local reviews through the active guide and describes linked-file load behavior without claiming automatic preloading.
+            component: steering_loop
+            quality_area: maintainability
+        sampling_requirements:
+          - id: policy-evidence-links
+            claim: Trace the blocking rule and the completion behavior under review to tracked implementation or test paths.
+            minimum: 2
+      - path: README.md
+        required_checks:
+          - id: runtime-compatibility
+            claim: The documented Moodle and PHP compatibility range agrees with the plugin version metadata.
+            component: guides
+            quality_area: maintainability
+          - id: plugin-scope
+            claim: The README's description of the plugin's activity and Go1 integration matches the plugin entry points and service definitions.
+            component: sensors
+            quality_area: functional_behavior
+        sampling_requirements: []

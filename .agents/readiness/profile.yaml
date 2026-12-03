@@ -1,0 +1,31 @@
+schema_version: 2
+profile_version: 1
+service:
+  name: moodle-mod_goone
+  repository: go1com/moodle-mod_goone
+gates:
+  documentation:
+    suite: moodle-mod-goone-documentation-readiness
+    documents:
+      - path: AGENTS.md
+        expected_load_behavior: automatic
+        required: true
+        behavior_cases: false
+      - path: REVIEW.md
+        expected_load_behavior: explicit
+        required: true
+        behavior_cases: false
+      - path: README.md
+        expected_load_behavior: explicit
+        required: true
+        behavior_cases: false
+    evidence_focus:
+      - supported Moodle and PHP versions and plugin setup
+      - external-function and webhook boundaries
+      - existing Moodle test sources, prerequisites, and recovery limits
+      - review guidance routing and its actual local load behavior
+    case_files:
+      - .agents/readiness/cases/documentation.yaml
+  codebase:
+    suite: moodle-mod-goone-codebase-readiness
+    profile: .agents/readiness/cases/codebase.json
